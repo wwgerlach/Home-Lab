@@ -7,7 +7,7 @@ Sensitive details (passwords, keys, exact IPs) are intentionally omitted.
 ## Overview
 
 - **Purpose:** File storage, backups, media server, DNS and VPN
-- **Last updated:** 12/10/26
+- **Last updated:** 12/13/26
 - ![Network diagram](images/network-diagram.png)
 
 ## Hardware & Software
