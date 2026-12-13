@@ -50,7 +50,8 @@ Sensitive details (passwords, keys, exact IPs) are intentionally omitted.
 
 - **What it does:** Media server
 - **Compose file:** `volume1/docker/jellyfin/compose.yaml`; ![YAML config](files/jellyfin-config.yaml)
-- **Image:** `jellyfin/jellyfin:latest`
+- **Image:** `jellyfin/jellyfin:12.4`
+- **Version (checked Dec 2026):** Server 12.4, Web 12.4, Build 12.4
 - **Runs in:** Container Manager, compose project `jellyfin`
 - **Runs as:** UID 1030, GID 100 (`jellyfin`, in the `users` group)
 - **Paths:**
@@ -70,7 +71,8 @@ Sensitive details (passwords, keys, exact IPs) are intentionally omitted.
 - **What it does:** Network-wide DNS filtering / ad blocking
 - **Compose file:** `volume1/docker/pihole/compose.yaml`; ![YAML config](files/pihole-config.yaml)
 - **Runs in:** Container Manager, compose project `pihole`
-- **Image:** `pihole/pihole:latest`
+- **Image:** `pihole/pihole:2026.11.0`
+- **Versions (checked Dec 2026):** Core v6.6, FTL v6.9, Web v6.6.1
 - **Networking:** host mode; DNS on port 53 at 10.0.0.131
 - **Web admin:** http://10.0.0.131:8081 (moved from the default port via `FTLCONF_webserver_port`)
 - **DNS listening mode:** `all` (accepts queries on all interfaces); safe here because DNS is not exposed to the internet
@@ -82,7 +84,7 @@ Sensitive details (passwords, keys, exact IPs) are intentionally omitted.
 | `/volume1/docker/pihole/etc-pihole` | `/etc/pihole` | Settings, blocklists, query database |
 
 - **Clients using it:** Tailscale DNS / 2 PCs / Several IoT devices
-- **Update steps:** back up `etc-pihole`, stop the project, pull the new image, start it, confirm DNS resolves and the admin page loads
+- **Update steps:** back up the config folder, stop the project, pull the new image, start it, confirm DNS resolves and the admin page loads
 - **Known issues:** none so far
 
 ## Backups
