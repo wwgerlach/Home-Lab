@@ -1,0 +1,13 @@
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    network_mode: host
+    environment:
+      TZ: "America/New_York"
+      FTLCONF_webserver_api_password: password
+      FTLCONF_dns_listeningMode: "all"
+      FTLCONF_webserver_port: "8081"
+    volumes:
+      - /volume1/docker/pihole/etc-pihole:/etc/pihole
+    restart: unless-stopped
