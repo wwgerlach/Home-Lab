@@ -24,22 +24,44 @@ Sensitive details (passwords, keys, exact IPs) are intentionally omitted.
 ## Accounts & Permissions
 | Account | Purpose | Access |
 |---|---|---|
-| admin | Administration only | Full |
-| [file account] | Windows mapped drives | [shares, read/write] |
-| [service account] | [container / backup use] | [limited to what it needs] |
+| Billy | Administrator account | Full R/W |
+| File-storage | Windows mapped drives | storage-pool R/W, jellyfin R/W |
+| Media | Jellyfin service sign-in | jellyfin read-only, docker R/W |
+| Drive | Synology Drive service | homes R/W |
+| Backup | Backup services sign-in | None |
 
 ## Shared Folders
 | Share | Purpose | Who has access | Mapped as |
 |---|---|---|---|
-| [storage-pool] | [general files] | [accounts] | [drive letter] |
-| [jellyfin] | [media library] | [accounts] | [drive letter] |
+| storage-pool | General files | Billy R/W, File-storage R/W | NAS Storage (Z:) |
+| jellyfin | Media library | Billy R/W, File-storage R/W, Media read-only | Jellyfin (Y:) |
+| homes | Synology Drive cloud | Billy R/W, Drive R/W | N/A |
+| backups | System backups | Billy R/W | N/A |
+| docker | Docker files | Billy R/W, Media R/W | N/A |
 
 ## Services & Containers
 ### Jellyfin
-- Runs in Container Manager (compose project)
-- Runs as: [service account]
-- Config / media paths: [paths]
-- Update steps: [steps]
+- **What it does:** Media server
+- **Runs in:** Container Manager, compose project `jellyfin`
+- **Compose file:** `volume1/docker/jellyfin/compose.yaml` (copy included in repo)
+- **Image:** `jellyfin/jellyfin:latest`
+- **Networking:** host mode (no port mapping); web UI at http://10.0.0.131:8096
+- **Restart policy:** `unless-stopped`
+- **Runs as:** UID 1030, GID 100 (`[service account name]`, in the `users` group)
+- **Timezone:** America/New_York
+- **Hardware transcoding:** `/dev/dri` passed through to the container
+- **Paths:**
+
+| NAS path | Container path | Purpose |
+|---|---|---|
+| `/volume1/docker/jellyfin/config` | `/config` | Settings and database |
+| `/volume1/docker/jellyfin/cache` | `/cache` | Cache and transcode temp files |
+| `/volume1/jellyfin` | `/media` (read-only) | Media library |
+
+- **Update steps:** back up the config folder, stop the project,
+  pull the new image, start it, verify the library loads
+- **Known issues:** [anything you've hit, and the fix]
+- ![YAML config](files/jellyfin-config.yaml)
 
 ### Pi-hole
 - Purpose: network-wide DNS ad blocking
