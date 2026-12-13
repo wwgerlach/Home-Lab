@@ -1,0 +1,15 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: 1030:100
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      - TZ=America/New_York
+    volumes:
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/jellyfin:/media:ro
+    devices:
+      - /dev/dri:/dev/dri
