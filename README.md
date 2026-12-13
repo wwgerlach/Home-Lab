@@ -5,36 +5,36 @@ accounts and permissions, services, backups, and troubleshooting.
 Sensitive details (passwords, keys, exact IPs) are intentionally omitted.
 
 ## Overview
-- **Purpose:** [file storage, backups, media server, DNS, etc.]
-- **Last updated:** [date]
+- **Purpose:** File storage, backups, media server, DNS and VPN
+- **Last updated:** 12/10/26
 - ![Network diagram](images/network-diagram.png)
 
 ## Hardware & Software
 - **Model:** Synology DS423+
-- **DSM version:** [version]
-- **Drives / RAID:** [drive count, sizes, RAID type or SHR]
-- **Volumes:** [volume names, purpose]
+- **DSM version:** DSM 7.4.1-90080 Update 2
+- **Drives / RAID:** x1 Seagate IronWolf 10 TB Hard Drive
+- **Volumes:** A single volume used for mass storage
 
 ## Network
-- **LAN:** [IP scheme]
-- **Remote access:** Tailscale (tailnet only, no port forwarding)
-- **DNS:** [Pi-hole for LAN DNS, Tailscale MagicDNS for tailnet names]
-- **SSH:** [enabled / disabled, method used]
+- **LAN:** Static IP - 10.0.0.x
+- **Remote access:** Tailscale (Tailnet only, no port forwarding)
+- **DNS:** Pi-hole for LAN DNS, Tailscale MagicDNS for Tailnet names
+- **SSH:** Disabled
 
 ## Accounts & Permissions
+| Account | Purpose | Access |
 |---|---|---|
 | admin | Administration only | Full |
 | [file account] | Windows mapped drives | [shares, read/write] |
 | [service account] | [container / backup use] | [limited to what it needs] |
 
 ## Shared Folders
+| Share | Purpose | Who has access | Mapped as |
 |---|---|---|---|
 | [storage-pool] | [general files] | [accounts] | [drive letter] |
 | [jellyfin] | [media library] | [accounts] | [drive letter] |
 
 ## Services & Containers
-- [purpose, install method, config location, update tutorial]
-
 ### Jellyfin
 - Runs in Container Manager (compose project)
 - Runs as: [service account]
@@ -42,7 +42,9 @@ Sensitive details (passwords, keys, exact IPs) are intentionally omitted.
 - Update steps: [steps]
 
 ### Pi-hole
-- [purpose, install method, config location]
+- Purpose: network-wide DNS ad blocking
+- Install method: [Container Manager / other]
+- Config location: [path]
 
 ## Backups
 - **What is backed up:** [shares, configs]
@@ -59,7 +61,6 @@ Sensitive details (passwords, keys, exact IPs) are intentionally omitted.
 ## Troubleshooting Log
 - **Windows error 1219 when mapping a second share:**
   [cause, fix]
-- [Next issue]
 
 ## Lessons Learned
-- [What you'd do differently, or decisions worth explaining]
+TBD
