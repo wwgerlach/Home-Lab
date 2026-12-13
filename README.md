@@ -52,7 +52,7 @@ Sensitive details (passwords, keys, exact IPs) are intentionally omitted.
 - **Compose file:** `volume1/docker/jellyfin/compose.yaml`; ![YAML config](files/jellyfin-config.yaml)
 - **Image:** `jellyfin/jellyfin:latest`
 - **Runs in:** Container Manager, compose project `jellyfin`
-- **Runs as:** UID 1030, GID 100 (`[service account name]`, in the `users` group)
+- **Runs as:** UID 1030, GID 100 (`jellyfin`, in the `users` group)
 - **Paths:**
 
 | NAS path | Container path | Purpose |
@@ -68,6 +68,7 @@ Sensitive details (passwords, keys, exact IPs) are intentionally omitted.
 ### Pi-hole
 
 - **What it does:** Network-wide DNS filtering / ad blocking
+- **Compose file:** `volume1/docker/pihole/compose.yaml`; ![YAML config](files/pihole-config.yaml)
 - **Runs in:** Container Manager, compose project `pihole`
 - **Image:** `pihole/pihole:latest`
 - **Networking:** host mode; DNS on port 53 at 10.0.0.131
@@ -81,8 +82,7 @@ Sensitive details (passwords, keys, exact IPs) are intentionally omitted.
 | `/volume1/docker/pihole/etc-pihole` | `/etc/pihole` | Settings, blocklists, query database |
 
 - **Clients using it:** Tailscale DNS / 2 PCs / Several IoT devices
-- **Update steps:** back up `etc-pihole`, stop the project, pull the
-  new image, start it, confirm DNS resolves and the admin page loads
+- **Update steps:** back up `etc-pihole`, stop the project, pull the new image, start it, confirm DNS resolves and the admin page loads
 - **Known issues:** none so far
 
 ## Backups
